@@ -8,6 +8,26 @@ let selectedCase = 0;
 let caseTransition = null;
 let caseSelection = 0;
 
+const caseValueFrames = new WeakMap();
+const animateCaseValue = (panel) => {
+  const value = panel.querySelector("[data-case-value]");
+  const target = Number(value.dataset.caseValue);
+  cancelAnimationFrame(caseValueFrames.get(value));
+  if (caseMotionPreference.matches) {
+    value.textContent = "$" + target.toLocaleString("en-US");
+    return;
+  }
+  const start = performance.now();
+  value.textContent = "$0";
+  const tick = (now) => {
+    const progress = Math.min((now - start) / 1000, 1);
+    value.textContent = "$" + Math.round(target * (1 - Math.pow(1 - progress, 3))).toLocaleString("en-US");
+    if (progress < 1 && !caseMotionPreference.matches) caseValueFrames.set(value, requestAnimationFrame(tick));
+    else value.textContent = "$" + target.toLocaleString("en-US");
+  };
+  caseValueFrames.set(value, requestAnimationFrame(tick));
+};
+
 const selectCase = (index) => {
   const direction = index < selectedCase ? -1 : 1;
   selectedCase = (index + casePanels.length) % casePanels.length;
@@ -25,6 +45,7 @@ const selectCase = (index) => {
     caseMarkers.forEach((marker, i) => marker.setAttribute("aria-pressed", String(i === nextIndex)));
     caseMarkerTrack.style.setProperty("--case-index", String(nextIndex));
     caseStage.style.height = next.offsetHeight + "px";
+    animateCaseValue(next);
     document.querySelector(".case-position").textContent = String(nextIndex + 1).padStart(2, "0") + " / " + String(casePanels.length).padStart(2, "0");
     if (!caseMotionPreference.matches) {
       caseTransition = next.animate([{ opacity: 0, transform: `translateX(${direction * 18}px)` }, { opacity: 1, transform: "translateX(0)" }], { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" });
