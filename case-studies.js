@@ -2,31 +2,11 @@ const casePanels = [...document.querySelectorAll(".case-entry")];
 const caseControls = document.querySelector(".case-selector");
 const caseMarkers = [...document.querySelectorAll("[data-case-index]")];
 const caseMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-const caseFrames = new WeakMap();
 const caseStage = document.querySelector(".case-stage");
 const caseMarkerTrack = document.querySelector(".case-markers");
 let selectedCase = 0;
 let caseTransition = null;
 let caseSelection = 0;
-
-const animateCaseNumber = (panel) => {
-  const number = panel.querySelector("[data-case-count]");
-  const target = Number(number.dataset.caseCount);
-  cancelAnimationFrame(caseFrames.get(number));
-  if (caseMotionPreference.matches) {
-    number.textContent = "$" + target.toLocaleString("en-US");
-    return;
-  }
-  const start = performance.now();
-  number.textContent = "$0";
-  const update = (now) => {
-    const progress = Math.min((now - start) / 800, 1);
-    number.textContent = "$" + Math.round(target * (1 - Math.pow(1 - progress, 3))).toLocaleString("en-US");
-    if (progress < 1 && !caseMotionPreference.matches) caseFrames.set(number, requestAnimationFrame(update));
-    else number.textContent = "$" + target.toLocaleString("en-US");
-  };
-  caseFrames.set(number, requestAnimationFrame(update));
-};
 
 const selectCase = (index) => {
   const direction = index < selectedCase ? -1 : 1;
@@ -46,7 +26,6 @@ const selectCase = (index) => {
     caseMarkerTrack.style.setProperty("--case-index", String(nextIndex));
     caseStage.style.height = next.offsetHeight + "px";
     document.querySelector(".case-position").textContent = String(nextIndex + 1).padStart(2, "0") + " / " + String(casePanels.length).padStart(2, "0");
-    animateCaseNumber(next);
     if (!caseMotionPreference.matches) {
       caseTransition = next.animate([{ opacity: 0, transform: `translateX(${direction * 18}px)` }, { opacity: 1, transform: "translateX(0)" }], { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" });
     }
