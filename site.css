@@ -6443,3 +6443,52 @@ h4 {
     grid-column: 1 / -1;
   }
 }
+
+.about-page .board-profile {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 36px 64px;
+  min-height: 0;
+  padding: 42px 0;
+  border-top: 1px solid #343a44;
+  border-left: 0;
+}
+
+.board-profile-intro,
+.board-profile-body {
+  min-width: 0;
+}
+
+.board-profile-intro header {
+  gap: 16px;
+  line-height: 1.6;
+}
+
+.board-profile-intro header span {
+  min-width: 0;
+}
+
+.board-profile-body {
+  padding-top: 4px;
+}
+
+.board-profile-body .founder-copy {
+  max-width: none;
+}
+
+.board-profile-intro .founder-lede {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .about-page .board-profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px 0;
+  }
+
+  .board-profile-body {
+    padding-top: 0;
+  }
+}
