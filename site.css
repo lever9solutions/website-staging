@@ -6444,51 +6444,92 @@ h4 {
   }
 }
 
-.about-page .board-profile {
+.about-page .founder-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 20px;
+}
+
+.about-page .founder-profile {
   display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  gap: 36px 64px;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  min-width: 0;
   min-height: 0;
-  padding: 42px 0;
-  border-top: 1px solid #343a44;
+  padding: 32px 24px;
+  border-top: 0;
   border-left: 0;
 }
 
-.board-profile-intro,
-.board-profile-body {
-  min-width: 0;
+.about-page .founder-profile + .founder-profile {
+  border-left: 1px solid #343a44;
 }
 
-.board-profile-intro header {
-  gap: 16px;
+.about-page .founder-profile header {
+  gap: 12px;
+  align-items: start;
   line-height: 1.6;
 }
 
-.board-profile-intro header span {
-  min-width: 0;
+.about-page .founder-profile h3 {
+  margin: 0;
+  font-size: 40px;
 }
 
-.board-profile-body {
-  padding-top: 4px;
+.about-page .founder-lede {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
 }
 
-.board-profile-body .founder-copy {
-  max-width: none;
+.team-bio summary {
+  width: fit-content;
+  color: #c4cdd9;
+  font-size: 12px;
+  cursor: pointer;
 }
 
-.board-profile-intro .founder-lede {
-  margin-bottom: 0;
+.team-bio summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
 }
 
-@media (max-width: 900px) {
-  .about-page .board-profile {
+.team-bio .founder-copy {
+  margin-top: 16px;
+}
+
+.about-page .founder-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding-top: 16px;
+}
+
+.about-page .founder-evidence li {
+  padding: 0;
+  border: 0;
+  font-size: 9px;
+}
+
+@media (max-width: 1000px) {
+  .about-page .founder-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 32px 0;
+    row-gap: 0;
   }
 
-  .board-profile-body {
-    padding-top: 0;
+  .about-page .founder-profile {
+    grid-row: auto;
+    grid-template-rows: auto;
+    gap: 20px;
+    padding: 28px 0;
+  }
+
+  .about-page .founder-profile + .founder-profile {
+    border-top: 1px solid #343a44;
+    border-left: 0;
+  }
+
+  .about-page .founder-profile h3 {
+    font-size: 34px;
   }
 }
