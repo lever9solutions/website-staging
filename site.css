@@ -223,12 +223,14 @@ section { position: relative; }
 .live .step.on { opacity: 1; visibility: visible; transform: none; transition: opacity .55s .16s, transform .7s .16s var(--ease), visibility 0s; }
 
 /* An example conversation that builds up */
-.chat { display: grid; gap: 14px; align-content: center; height: 100%; }
+.chat { position: relative; display: grid; gap: 14px; align-content: safe center; height: 100%; }
 .chat li { width: fit-content; max-width: 84%; padding: 15px 20px; border-radius: 22px 22px 22px 6px; background: #f1f4f8; color: var(--ink); font-size: 18px; line-height: 1.45; }
 .chat .system { justify-self: end; border-radius: 22px 22px 6px 22px; background: var(--blue); color: #fff; }
 .chat small { display: block; margin-bottom: 2px; font-size: 16px; opacity: .78; }
 .live .chat li { opacity: 0; transform: translateY(26px) scale(.96); transition: opacity .5s, transform .7s var(--ease); }
+.live .chat { transition: transform .7s var(--ease); }
 .live .chat .on { opacity: 1; transform: none; }
+.live .chat .past { opacity: 0; }
 
 /* Tools gathering around a globe */
 .gather { --p: 0; overflow: clip; padding-block: clamp(40px, 6vw, 80px); }
@@ -334,7 +336,6 @@ details[open] summary::after { transform: rotate(180deg); }
   .path li { padding: 0 0 0 38px; min-height: 26px; }
   .path li::before { top: 4px; }
   .story .wrap, .gather .wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .live .chat li:not(.near) { display: none; }
   .visual { height: 38svh; }
   .live .pin { align-items: start; padding-block: calc(var(--header) + 4px) 12px; }
   .story .visual { order: -1; }
@@ -342,8 +343,9 @@ details[open] summary::after { transform: rotate(180deg); }
   .live .titled .rail { margin-bottom: 14px; }
   .titled h2 { margin-bottom: 14px; }
   .story .actions { margin-top: 22px; }
-  .chat li { padding: 11px 16px; font-size: 16px; line-height: 1.35; }
-  .chat { gap: 9px; }
+  .chat li { padding: 9px 15px; font-size: 16px; line-height: 1.32; }
+  .chat { gap: 8px; }
+  .story .visual:has(.chat) { height: min(calc(100svh - 372px), 480px); }
   .orbit li { width: 50px; height: 50px; margin: -25px; border-radius: 15px; }
   .orbit img { width: 25px; height: 25px; }
 }
@@ -403,7 +405,7 @@ details[open] summary::after { transform: rotate(180deg); }
   .step h2 { font-size: 28px; }
   .step h3 { font-size: 22px; }
   .step p { margin-top: 8px; font-size: 17px; line-height: 1.4; }
-  .visual:has(.chat) { height: 35svh; }
+  .story .visual:has(.chat) { height: max(35svh, calc(100svh - 372px)); }
   .chat small, .story .quiet { display: none; }
   .story .actions { margin-top: 14px; }
 }

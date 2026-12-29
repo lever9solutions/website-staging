@@ -82,7 +82,16 @@ document.querySelectorAll("[data-story]").forEach(async section => {
   const steps = [...section.querySelectorAll(".step")];
   const rail = [...section.querySelectorAll(".rail button")];
   const canvas = section.querySelector("canvas");
+  const messages = [...section.querySelectorAll(".chat li")];
   let draw = () => {};
+  // Every message keeps its place. If they don't all fit, the conversation moves up to show the latest.
+  const followChat = () => {
+    if (!messages.length) return;
+    const chat = messages[0].parentElement, latest = messages[section.dataset.active || 0];
+    const up = Math.max(0, latest.offsetTop + latest.offsetHeight - chat.clientHeight);
+    chat.style.transform = up ? `translateY(${-up}px)` : "";
+    messages.forEach(message => message.classList.toggle("past", message.offsetTop < up));
+  };
   if (!still) section.classList.add("live");
   const update = () => {
     const rect = section.getBoundingClientRect();
@@ -95,11 +104,8 @@ document.querySelectorAll("[data-story]").forEach(async section => {
         if (i === active) button.setAttribute("aria-current", "step");
         else button.removeAttribute("aria-current");
       });
-      section.querySelectorAll(".chat li").forEach((message, i) => {
-        message.classList.toggle("on", i <= active);
-        // Phones only have room for the latest exchange.
-        message.classList.toggle("near", i <= active && i >= active - 1);
-      });
+      messages.forEach((message, i) => message.classList.toggle("on", i <= active));
+      followChat();
     }
     rail.forEach((button, i) => button.style.setProperty("--fill", clamp(position - i)));
     draw(position);
@@ -111,6 +117,7 @@ document.querySelectorAll("[data-story]").forEach(async section => {
       scrollTo({ top: top + (i + .45) / steps.length * (section.offsetHeight - innerHeight), behavior: "smooth" });
     }));
     update();
+    if (messages.length) new ResizeObserver(followChat).observe(messages[0].parentElement);
   }
   if (!canvas) return;
   if (section.dataset.story === "lock") {
